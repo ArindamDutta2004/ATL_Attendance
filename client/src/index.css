@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #f1f5f9;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --border-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+  }
+
+  .dark {
+    --bg-main: #0b1020;
+    --bg-sidebar: #10192b;
+    --bg-card: #17243a;
+    --border-subtle: #233452;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  /* Prevent blinking text caret on headings, cards, and non-editable elements */
+  * {
+    caret-color: transparent;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    caret-color: auto;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 107, 192, 0.55);
+}
+
+/* UIverse-inspired components inside @layer components so Tailwind utilities (pl-9, pl-10, p-0, etc.) always take precedence */
+@layer components {
+  .uiverse-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  .dark .uiverse-card {
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  .uiverse-glow-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #176bc0 0%, #1d7ce0 100%);
+    box-shadow: 0 4px 18px rgba(23, 107, 192, 0.35);
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .uiverse-glow-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(23, 107, 192, 0.5);
+    filter: brightness(1.06);
+  }
+
+  .uiverse-glow-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .uiverse-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background-color: rgba(11, 16, 32, 0.55);
+    color: var(--text-primary);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  html:not(.dark) .uiverse-input {
+    background-color: #f8fafc;
+  }
+
+  .uiverse-input:focus {
+    outline: none;
+    border-color: #176bc0;
+    box-shadow: 0 0 0 3px rgba(23, 107, 192, 0.22);
+  }
+}
